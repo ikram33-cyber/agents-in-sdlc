@@ -20,7 +20,7 @@ lastUpdated: 2026-10-05
 다음 프롬프트를 보냅니다.
 
 ```plaintext
-Review the space quiz and suggest three focused feature ideas that could each be completed in a short session. Create a separate GitHub issue for each idea with a clear title, user-focused description, and acceptance criteria. Do not implement them yet.
+space quiz를 검토하고 짧은 세션에서 각각 완료할 수 있는 집중된 기능 아이디어 세 가지를 제안합니다. 명확한 제목, 사용자 중심 설명, 수락 기준을 포함해 각 아이디어의 GitHub issue를 별도로 만듭니다. 아직 구현하지 않습니다.
 ```
 
 **Issues**를 열고 이슈 3개를 검토한 다음, 가치가 명확하고 범위를 감당할 수 있는 이슈 하나를 선택합니다.

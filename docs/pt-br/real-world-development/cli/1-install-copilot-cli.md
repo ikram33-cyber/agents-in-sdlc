@@ -1,8 +1,9 @@
 ---
 title: "Lição 1 - Instalar o GitHub Copilot CLI"
+description: "Instale e autentique o Copilot CLI no Codespace, conheça a ferramenta e encontre a issue de filtragem já criada."
 authors:
   - geektrainer
-lastUpdated: 2026-06-30
+lastUpdated: 2026-09-18
 ---
 
 O [GitHub Copilot CLI][about-copilot-cli] é um poderoso assistente de programação baseado em agentes que é executado no terminal, permitindo explorar bases de código, gerar código, executar comandos e interagir com ferramentas externas — tudo pela linha de comando. Ele permite delegar tarefas, solicitar alterações e manter o foco. Como você pode imaginar, o primeiro passo é instalar a ferramenta. Felizmente, isso pode ser feito com ferramentas que você já conhece.
@@ -11,7 +12,8 @@ Nesta lição, você aprenderá a:
 
 - instalar o GitHub Copilot CLI com npm.
 - autenticar com sua conta do GitHub.
-- verificar a instalação.
+- confiar no repositório do workshop e iniciar uma conversa rápida.
+- encontrar a issue de filtragem usando o servidor GitHub MCP integrado.
 
 ## Cenário
 
@@ -35,7 +37,7 @@ Você pode instalar o Copilot CLI por [npm][install-npm], [WinGet][install-winge
     node --version
     ```
 
-    Você deve ver a versão 22 ou posterior, por exemplo `v22.x.x`.
+    Você deve ver a versão 24 ou posterior.
 
 2. Instale o Copilot CLI globalmente no codespace com npm:
 
@@ -71,6 +73,8 @@ Na primeira execução, o Copilot CLI solicitará que você autentique sua conta
    - Autorize o Copilot CLI a acessar sua conta do GitHub
 4. Depois da autenticação, você verá o prompt do Copilot CLI, pronto para receber suas perguntas e comandos.
 
+Confirme que o caminho corresponde ao seu repositório Tailspin Toys e, quando solicitado, selecione **Yes, and remember this folder for future sessions** para confiar nos arquivos do repositório.
+
 > [!NOTE]
 > Em um codespace, você talvez já esteja autenticado por meio da sua sessão do GitHub. Se o Copilot CLI iniciar sem pedir autenticação, está tudo certo.
 
@@ -96,11 +100,20 @@ Agora que você está no prompt do Copilot CLI pela primeira vez, vamos confiar 
     /help
     ```
 
-6. Saia do Copilot CLI digitando o comando a seguir no terminal. Voltaremos ao Copilot CLI em uma lição futura.
+Antes de sair, digite `/model`, escolha **Auto** e confirme; use `/help` para conhecer os comandos disponíveis e `/mcp list` para confirmar que o servidor GitHub MCP integrado está disponível. Depois, peça ao Copilot que encontre a issue intitulada "Allow users to filter games by category and publisher" usando o GitHub MCP e forneça o URL e um breve resumo, sem fazer alterações.
 
-    ```
-    exit
-    ```
+> [!CAUTION]
+> Para este workshop, você reiniciará o Copilot CLI com `--yolo --enable-all-github-mcp-tools`. `--yolo` habilita permissões automáticas completas (`--allow-all-tools`, `--allow-all-paths` e `--allow-all-urls`); use-o apenas em um Codespace ou VM isolado, nunca como padrão no desenvolvimento diário. As ferramentas GitHub MCP de leitura e gravação podem acessar recursos reais autenticados do GitHub; revise as alterações antes de publicá-las ou fazer merge.
+
+Uma sessão normal do Copilot CLI trabalha na branch selecionada no terminal e não cria uma worktree automaticamente. Crie uma branch de recurso antes de cada alteração.
+
+Saia com `/exit` e inicie o Copilot CLI novamente na raiz do repositório:
+
+```bash
+copilot --yolo --enable-all-github-mcp-tools
+```
+
+Faça outra pergunta rápida sobre o projeto para confirmar que a conversa funciona e saia com `/exit`. O Copilot salva as conversas automaticamente; mais tarde, use `copilot --resume` para voltar à mesma conversa e branch do recurso.
 
 ## Resumo e próximos passos
 
@@ -111,7 +124,7 @@ Parabéns! Você instalou e autenticou o GitHub Copilot CLI com sucesso. Você a
 - confiar em um diretório para o Copilot CLI trabalhar com ele.
 - verificar se a instalação está funcionando corretamente.
 
-Agora que o Copilot CLI está instalado, vamos fornecer ao Copilot algum contexto sobre o projeto. Continue para a [Lição 2 - Instruções personalizadas com a CLI][next-lesson].
+Em seguida, você [iniciará sua primeira alteração focada][next-lesson] e usará o Copilot CLI para mostrar uma classificação por estrelas nos cards de jogos.
 
 ## Recursos
 
@@ -120,10 +133,11 @@ Agora que o Copilot CLI está instalado, vamos fornecer ao Copilot algum context
 - [Usar o Copilot CLI][using-copilot-cli]
 
 [previous-lesson]: ../0-prerequisites/
-[next-lesson]: ../2-custom-instructions/
+[next-lesson]: ../2-add-star-rating/
 [install-copilot-cli]: https://docs.github.com/copilot/how-tos/set-up/install-copilot-cli
 [install-npm]: https://docs.github.com/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli#installing-with-npm-all-platforms
 [install-winget]: https://docs.github.com/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli#installing-with-winget-windows
 [install-homebrew]: https://docs.github.com/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli#installing-with-homebrew-macos-and-linux
 [about-copilot-cli]: https://docs.github.com/copilot/concepts/agents/about-copilot-cli
 [using-copilot-cli]: https://docs.github.com/copilot/how-tos/use-copilot-agents/use-copilot-cli
+[allow-all-warning]: https://docs.github.com/copilot/concepts/agents/about-copilot-cli#allowing-and-denying-tool-use
